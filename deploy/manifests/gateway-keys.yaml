@@ -1,0 +1,33 @@
+apiVersion: agentgateway.dev/v1alpha1
+kind: AgentgatewayPolicy
+metadata:
+  name: token-factory-keys
+  namespace: agentgateway-system
+spec:
+  targetRefs:
+    - group: gateway.networking.k8s.io
+      kind: Gateway
+      name: token-factory
+  traffic:
+    apiKeyAuthentication:
+      mode: Strict
+      configMapSelector:
+        matchLabels:
+          token-factory.dynamia.ai/gateway-key: "true"
+    authorization:
+      action: Require
+      policy:
+        matchExpressions:
+          - 'apiKey.internal == true || apiKey.paths.exists(path, path == request.path)'
+  frontend:
+    metrics:
+      attributes:
+        add:
+          - name: tf_service
+            expression: 'default(request.path.startsWith("/model-serving/") ? request.path.split("/")[2] : (proxy.route.namespace == "model-serving" && proxy.route.name.endsWith("-kserve-route") ? proxy.route.name.split("-kserve-route")[0] : ""), "")'
+          - name: tf_key_id
+            expression: 'apiKey.keyId'
+          - name: tf_source
+            expression: 'apiKey.internal == true ? ("x-token-factory-source" in request.headers && request.headers["x-token-factory-source"] in ["probe", "playground"] ? request.headers["x-token-factory-source"] : "benchmark") : "business"'
+          - name: tf_status
+            expression: 'string(response.code)'

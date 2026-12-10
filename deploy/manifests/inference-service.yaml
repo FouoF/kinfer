@@ -1,0 +1,48 @@
+apiVersion: serving.kserve.io/v1alpha2
+kind: LLMInferenceService
+metadata:
+  name: model
+  namespace: model-serving
+spec:
+  model:
+    uri: hf://placeholder/model:main
+    name: model
+  replicas: 1
+  router:
+    gateway:
+      refs:
+        - name: token-factory
+          namespace: agentgateway-system
+    route: {}
+    scheduler:
+      pool:
+        spec:
+          appProtocol: http
+          endpointPickerRef:
+            name: model-epp-service
+            kind: Service
+            port:
+              number: 9002
+            failureMode: FailClose
+          selector:
+            matchLabels:
+              app.kubernetes.io/name: model
+              app.kubernetes.io/part-of: llminferenceservice
+              kserve.io/component: workload
+          targetPorts:
+            - number: 8000
+  template:
+    containers:
+      - name: main
+        env:
+          - name: LIBRARY_PATH
+            value: /usr/lib/x86_64-linux-gnu
+        resources:
+          requests:
+            cpu: "1"
+            memory: 4Gi
+            nvidia.com/gpu: "1"
+          limits:
+            cpu: "3"
+            memory: 10Gi
+            nvidia.com/gpu: "1"

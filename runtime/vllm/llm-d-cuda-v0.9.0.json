@@ -1,0 +1,1854 @@
+{
+  "architectures": {
+    "AXK1ForCausalLM": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "AfmoeForCausalLM": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "ApertusForCausalLM": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "ArceeForCausalLM": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "ArcticForCausalLM": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "AriaForConditionalGeneration": {
+      "multimodal": true,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "AudioFlamingo3ForConditionalGeneration": {
+      "multimodal": true,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "BagelForConditionalGeneration": {
+      "multimodal": true,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "BailingMoeForCausalLM": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "BailingMoeV25MTPModel": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "BailingMoeV2ForCausalLM": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "BailingMoeV2_5ForCausalLM": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "BeeForConditionalGeneration": {
+      "multimodal": true,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "BertForMaskedLM": {
+      "multimodal": false,
+      "pooling": true,
+      "textGeneration": false
+    },
+    "BertForSequenceClassification": {
+      "multimodal": false,
+      "pooling": true,
+      "textGeneration": false
+    },
+    "BertForTokenClassification": {
+      "multimodal": false,
+      "pooling": true,
+      "textGeneration": false
+    },
+    "BertModel": {
+      "multimodal": false,
+      "pooling": true,
+      "textGeneration": false
+    },
+    "BertSpladeSparseEmbeddingModel": {
+      "multimodal": false,
+      "pooling": true,
+      "textGeneration": false
+    },
+    "BgeM3EmbeddingModel": {
+      "multimodal": false,
+      "pooling": true,
+      "textGeneration": false
+    },
+    "Blip2ForConditionalGeneration": {
+      "multimodal": true,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "BloomForCausalLM": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "CLIPModel": {
+      "multimodal": false,
+      "pooling": true,
+      "textGeneration": false
+    },
+    "ChameleonForConditionalGeneration": {
+      "multimodal": true,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "ChatGLMForConditionalGeneration": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "ChatGLMModel": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "Cheers": {
+      "multimodal": true,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "CheersForConditionalGeneration": {
+      "multimodal": true,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "Cohere2ForCausalLM": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "Cohere2MoeForCausalLM": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "Cohere2VisionForConditionalGeneration": {
+      "multimodal": true,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "CohereAsrForConditionalGeneration": {
+      "multimodal": true,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "CohereForCausalLM": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "ColBERTJinaRobertaModel": {
+      "multimodal": false,
+      "pooling": true,
+      "textGeneration": false
+    },
+    "ColBERTLfm2Model": {
+      "multimodal": false,
+      "pooling": true,
+      "textGeneration": false
+    },
+    "ColBERTModernBertModel": {
+      "multimodal": false,
+      "pooling": true,
+      "textGeneration": false
+    },
+    "ColModernVBertForRetrieval": {
+      "multimodal": false,
+      "pooling": true,
+      "textGeneration": false
+    },
+    "ColPaliForRetrieval": {
+      "multimodal": false,
+      "pooling": true,
+      "textGeneration": false
+    },
+    "ColQwen3": {
+      "multimodal": false,
+      "pooling": true,
+      "textGeneration": false
+    },
+    "ColQwen3_5": {
+      "multimodal": false,
+      "pooling": true,
+      "textGeneration": false
+    },
+    "Cosmos3EdgeForConditionalGeneration": {
+      "multimodal": true,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "Cosmos3ForConditionalGeneration": {
+      "multimodal": true,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "CwmForCausalLM": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "DFlashDraftModel": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "DFlashLagunaForCausalLM": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "DSparkDraftModel": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "DbrxForCausalLM": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "DeciLMForCausalLM": {
+      "multimodal": false,
+      "pooling": true,
+      "textGeneration": true
+    },
+    "DeepSeekMTPModel": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "DeepSeekV4MTPModel": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "DeepseekForCausalLM": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "DeepseekOCR2ForCausalLM": {
+      "multimodal": true,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "DeepseekOCRForCausalLM": {
+      "multimodal": true,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "DeepseekV2ForCausalLM": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "DeepseekV32ForCausalLM": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "DeepseekV3ForCausalLM": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "DeepseekV4ForCausalLM": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "DeepseekVLV2ForCausalLM": {
+      "multimodal": true,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "DiffusionGemmaForBlockDiffusion": {
+      "multimodal": true,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "DotsOCRForCausalLM": {
+      "multimodal": true,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "Eagle2_5_VLForConditionalGeneration": {
+      "multimodal": true,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "Eagle3DeepseekV2ForCausalLM": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "Eagle3DeepseekV3ForCausalLM": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "Eagle3LlamaForCausalLM": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "Eagle3MiniMaxM2ForCausalLM": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "Eagle3Qwen2_5vlForCausalLM": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "Eagle3Qwen3ForCausalLM": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "Eagle3Qwen3vlForCausalLM": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "EagleCohereForCausalLM": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "EagleDeepSeekMTPModel": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "EagleLlama4ForCausalLM": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "EagleLlamaForCausalLM": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "EagleMiniCPMForCausalLM": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "EagleMistralForCausalLM": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "EagleMistralLarge3ForCausalLM": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "Emu3ForConditionalGeneration": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "Ernie4_5ForCausalLM": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "Ernie4_5_MoeForCausalLM": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "Ernie4_5_VLMoeForConditionalGeneration": {
+      "multimodal": true,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "ErnieMTPModel": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "Exaone4ForCausalLM": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "Exaone4_5_ForConditionalGeneration": {
+      "multimodal": true,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "Exaone4_5_MTP": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "ExaoneForCausalLM": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "ExaoneMoEForCausalLM": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "ExaoneMoeMTP": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "ExtractHiddenStatesModel": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "Fairseq2LlamaForCausalLM": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "FalconForCausalLM": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "FalconH1ForCausalLM": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "FalconMambaForCausalLM": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "FireRedASR2ForConditionalGeneration": {
+      "multimodal": true,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "FireRedLIDForConditionalGeneration": {
+      "multimodal": true,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "FlexOlmoForCausalLM": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "FunASRForConditionalGeneration": {
+      "multimodal": true,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "FunAudioChatForConditionalGeneration": {
+      "multimodal": true,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "GLM4VForCausalLM": {
+      "multimodal": true,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "GPT2ForSequenceClassification": {
+      "multimodal": false,
+      "pooling": true,
+      "textGeneration": false
+    },
+    "GPT2LMHeadModel": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "GPTBigCodeForCausalLM": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "GPTJForCausalLM": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "GPTNeoXForCausalLM": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "Gemma2ForCausalLM": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "Gemma2Model": {
+      "multimodal": false,
+      "pooling": true,
+      "textGeneration": false
+    },
+    "Gemma3ForCausalLM": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "Gemma3ForConditionalGeneration": {
+      "multimodal": true,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "Gemma3TextModel": {
+      "multimodal": false,
+      "pooling": true,
+      "textGeneration": false
+    },
+    "Gemma3nForCausalLM": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "Gemma3nForConditionalGeneration": {
+      "multimodal": true,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "Gemma4DSparkModel": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "Gemma4ForCausalLM": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "Gemma4ForConditionalGeneration": {
+      "multimodal": true,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "Gemma4MTPModel": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "Gemma4UnifiedForConditionalGeneration": {
+      "multimodal": true,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "GemmaForCausalLM": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "Glm4ForCausalLM": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "Glm4MoeForCausalLM": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "Glm4MoeLiteForCausalLM": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "Glm4MoeLiteMTPModel": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "Glm4MoeMTPModel": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "Glm4vForConditionalGeneration": {
+      "multimodal": true,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "Glm4vMoeForConditionalGeneration": {
+      "multimodal": true,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "GlmAsrForConditionalGeneration": {
+      "multimodal": true,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "GlmForCausalLM": {
+      "multimodal": false,
+      "pooling": true,
+      "textGeneration": true
+    },
+    "GlmMoeDsaForCausalLM": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "GlmOcrForConditionalGeneration": {
+      "multimodal": true,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "GlmOcrMTPModel": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "GptOssForCausalLM": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "Granite4VisionForConditionalGeneration": {
+      "multimodal": true,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "GraniteForCausalLM": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "GraniteMoeForCausalLM": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "GraniteMoeHybridForCausalLM": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "GraniteMoeSharedForCausalLM": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "GraniteSpeechForConditionalGeneration": {
+      "multimodal": true,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "GraniteSpeechPlusForConditionalGeneration": {
+      "multimodal": true,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "GritLM": {
+      "multimodal": false,
+      "pooling": true,
+      "textGeneration": true
+    },
+    "GteModel": {
+      "multimodal": false,
+      "pooling": true,
+      "textGeneration": false
+    },
+    "GteNewForSequenceClassification": {
+      "multimodal": false,
+      "pooling": true,
+      "textGeneration": false
+    },
+    "GteNewModel": {
+      "multimodal": false,
+      "pooling": true,
+      "textGeneration": false
+    },
+    "H2OVLChatModel": {
+      "multimodal": true,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "HCXVisionForCausalLM": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "HCXVisionV2ForCausalLM": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "HF_ColBERT": {
+      "multimodal": false,
+      "pooling": true,
+      "textGeneration": false
+    },
+    "HYV3ForCausalLM": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "HYV3MTPModel": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "HfMoondream": {
+      "multimodal": true,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "HrmTextForCausalLM": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "HunYuanDenseV1ForCausalLM": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "HunYuanMoEV1ForCausalLM": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "HunYuanVLForConditionalGeneration": {
+      "multimodal": true,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "HyperCLOVAXForCausalLM": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "IQuestCoderForCausalLM": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "IQuestLoopCoderForCausalLM": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "Idefics3ForConditionalGeneration": {
+      "multimodal": true,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "InklingForCausalLM": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "InklingForConditionalGeneration": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "InklingMTPModel": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "InternLM2ForCausalLM": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "InternLM2ForRewardModel": {
+      "multimodal": false,
+      "pooling": true,
+      "textGeneration": false
+    },
+    "InternLM3ForCausalLM": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "InternS1ForConditionalGeneration": {
+      "multimodal": true,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "InternS1ProForConditionalGeneration": {
+      "multimodal": true,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "InternS2PreviewForConditionalGeneration": {
+      "multimodal": true,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "InternVLChatModel": {
+      "multimodal": true,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "InternVLForConditionalGeneration": {
+      "multimodal": true,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "IsaacForConditionalGeneration": {
+      "multimodal": true,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "Jais2ForCausalLM": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "JambaForCausalLM": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "JambaForSequenceClassification": {
+      "multimodal": false,
+      "pooling": true,
+      "textGeneration": false
+    },
+    "JinaEmbeddingsV5Model": {
+      "multimodal": false,
+      "pooling": true,
+      "textGeneration": false
+    },
+    "JinaForRanking": {
+      "multimodal": false,
+      "pooling": true,
+      "textGeneration": false
+    },
+    "JinaVLForRanking": {
+      "multimodal": false,
+      "pooling": true,
+      "textGeneration": false
+    },
+    "KananaVForConditionalGeneration": {
+      "multimodal": true,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "KeyeForConditionalGeneration": {
+      "multimodal": true,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "KeyeVL1_5ForConditionalGeneration": {
+      "multimodal": true,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "KimiK25ForConditionalGeneration": {
+      "multimodal": true,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "KimiLinearForCausalLM": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "KimiVLForConditionalGeneration": {
+      "multimodal": true,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "LLaMAForCausalLM": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "LagunaForCausalLM": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "Lfm2ForCausalLM": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "Lfm2MoeForCausalLM": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "Lfm2VlForConditionalGeneration": {
+      "multimodal": true,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "LightOnOCRForConditionalGeneration": {
+      "multimodal": true,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "Llama4ForCausalLM": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "Llama4ForConditionalGeneration": {
+      "multimodal": true,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "LlamaBidirectionalForSequenceClassification": {
+      "multimodal": false,
+      "pooling": true,
+      "textGeneration": false
+    },
+    "LlamaBidirectionalModel": {
+      "multimodal": false,
+      "pooling": true,
+      "textGeneration": false
+    },
+    "LlamaForCausalLM": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "LlamaForCausalLMEagle3": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "LlamaModel": {
+      "multimodal": false,
+      "pooling": true,
+      "textGeneration": false
+    },
+    "LlamaNemotronVLForSequenceClassification": {
+      "multimodal": false,
+      "pooling": true,
+      "textGeneration": false
+    },
+    "LlamaNemotronVLModel": {
+      "multimodal": false,
+      "pooling": true,
+      "textGeneration": false
+    },
+    "Llama_Nemotron_Nano_VL": {
+      "multimodal": true,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "LlavaForConditionalGeneration": {
+      "multimodal": true,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "LlavaNextForConditionalGeneration": {
+      "multimodal": true,
+      "pooling": true,
+      "textGeneration": true
+    },
+    "LlavaNextVideoForConditionalGeneration": {
+      "multimodal": true,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "LlavaOnevision2ForConditionalGeneration": {
+      "multimodal": true,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "LlavaOnevisionForConditionalGeneration": {
+      "multimodal": true,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "LongCatFlashMTPModel": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "LongcatFlashForCausalLM": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "LongcatFlashNgramForCausalLM": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "MPTForCausalLM": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "Mamba2ForCausalLM": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "MambaForCausalLM": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "MedusaModel": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "MellumForCausalLM": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "MiDashengLMModel": {
+      "multimodal": true,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "MiMoForCausalLM": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "MiMoMTPModel": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "MiMoV2FlashForCausalLM": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "MiMoV2ForCausalLM": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "MiMoV2MTPModel": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "MiMoV2OmniForCausalLM": {
+      "multimodal": true,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "MiMoV2OmniMTPModel": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "MiniCPM3ForCausalLM": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "MiniCPMForCausalLM": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "MiniCPMO": {
+      "multimodal": true,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "MiniCPMV": {
+      "multimodal": true,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "MiniCPMV4_6ForConditionalGeneration": {
+      "multimodal": true,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "MiniMaxM2ForCausalLM": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "MiniMaxM3MTP": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "MiniMaxM3SparseForCausalLM": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "MiniMaxM3SparseForConditionalGeneration": {
+      "multimodal": true,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "Ministral3ForCausalLM": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "Mistral3ForConditionalGeneration": {
+      "multimodal": true,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "MistralForCausalLM": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "MistralLarge3ForCausalLM": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "MistralModel": {
+      "multimodal": false,
+      "pooling": true,
+      "textGeneration": false
+    },
+    "MixtralForCausalLM": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "ModernBertForSequenceClassification": {
+      "multimodal": false,
+      "pooling": true,
+      "textGeneration": false
+    },
+    "ModernBertForTokenClassification": {
+      "multimodal": false,
+      "pooling": true,
+      "textGeneration": false
+    },
+    "ModernBertModel": {
+      "multimodal": false,
+      "pooling": true,
+      "textGeneration": false
+    },
+    "Molmo2ForConditionalGeneration": {
+      "multimodal": true,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "MolmoForCausalLM": {
+      "multimodal": true,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "Moondream3ForCausalLM": {
+      "multimodal": true,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "MoonshotKimiaForCausalLM": {
+      "multimodal": true,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "MossAudioModel": {
+      "multimodal": true,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "MossTranscribeDiarizeForConditionalGeneration": {
+      "multimodal": true,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "MptForCausalLM": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "NVLM_D": {
+      "multimodal": true,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "NemotronForCausalLM": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "NemotronHForCausalLM": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "NemotronHMTPModel": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "NemotronHPuzzleForCausalLM": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "NemotronH_Nano_Omni_Reasoning_V3": {
+      "multimodal": true,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "NemotronH_Nano_VL_V2": {
+      "multimodal": true,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "NemotronH_Super_Omni_Reasoning_V3": {
+      "multimodal": true,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "NemotronParseForConditionalGeneration": {
+      "multimodal": true,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "NomicBertModel": {
+      "multimodal": false,
+      "pooling": true,
+      "textGeneration": false
+    },
+    "OPTForCausalLM": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "Olmo2ForCausalLM": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "Olmo3ForCausalLM": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "OlmoForCausalLM": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "OlmoHybridForCausalLM": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "OlmoeForCausalLM": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "OpenAIPrivacyFilterForTokenClassification": {
+      "multimodal": false,
+      "pooling": true,
+      "textGeneration": false
+    },
+    "OpenCUAForConditionalGeneration": {
+      "multimodal": true,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "OpenPanguMTPModel": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "OpenPanguVLForConditionalGeneration": {
+      "multimodal": true,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "OpenVLAForActionPrediction": {
+      "multimodal": true,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "OpsColQwen3Model": {
+      "multimodal": false,
+      "pooling": true,
+      "textGeneration": false
+    },
+    "OrionForCausalLM": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "OuroForCausalLM": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "Ovis": {
+      "multimodal": true,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "Ovis2_5": {
+      "multimodal": true,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "Ovis2_6ForCausalLM": {
+      "multimodal": true,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "Ovis2_6_MoeForCausalLM": {
+      "multimodal": true,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "PEagleDraftModel": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "PaddleOCRVLForConditionalGeneration": {
+      "multimodal": true,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "PaliGemmaForConditionalGeneration": {
+      "multimodal": true,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "PanguEmbeddedForCausalLM": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "PanguProMoEV2ForCausalLM": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "PanguUltraMoEForCausalLM": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "Param2MoEForCausalLM": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "PeagleLlamaForCausalLM": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "PeagleQwen3ForCausalLM": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "Phi3ForCausalLM": {
+      "multimodal": false,
+      "pooling": true,
+      "textGeneration": true
+    },
+    "Phi3VForCausalLM": {
+      "multimodal": true,
+      "pooling": true,
+      "textGeneration": true
+    },
+    "Phi4ForCausalLMV": {
+      "multimodal": true,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "Phi4MMForCausalLM": {
+      "multimodal": true,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "PhiForCausalLM": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "PhiMoEForCausalLM": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "PixtralForConditionalGeneration": {
+      "multimodal": true,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "Plamo2ForCausalLM": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "Plamo3ForCausalLM": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "PrithviGeoSpatialMAE": {
+      "multimodal": false,
+      "pooling": true,
+      "textGeneration": false
+    },
+    "QianfanOCRForConditionalGeneration": {
+      "multimodal": true,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "Qwen2AudioForConditionalGeneration": {
+      "multimodal": true,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "Qwen2ForCausalLM": {
+      "multimodal": false,
+      "pooling": true,
+      "textGeneration": true
+    },
+    "Qwen2ForProcessRewardModel": {
+      "multimodal": false,
+      "pooling": true,
+      "textGeneration": false
+    },
+    "Qwen2ForRewardModel": {
+      "multimodal": false,
+      "pooling": true,
+      "textGeneration": false
+    },
+    "Qwen2Model": {
+      "multimodal": false,
+      "pooling": true,
+      "textGeneration": false
+    },
+    "Qwen2MoeForCausalLM": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "Qwen2VLForConditionalGeneration": {
+      "multimodal": true,
+      "pooling": true,
+      "textGeneration": true
+    },
+    "Qwen2_5OmniForConditionalGeneration": {
+      "multimodal": true,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "Qwen2_5OmniModel": {
+      "multimodal": true,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "Qwen2_5_VLForConditionalGeneration": {
+      "multimodal": true,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "Qwen3ASRForConditionalGeneration": {
+      "multimodal": true,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "Qwen3ASRForcedAlignerForTokenClassification": {
+      "multimodal": false,
+      "pooling": true,
+      "textGeneration": false
+    },
+    "Qwen3ASRRealtimeGeneration": {
+      "multimodal": true,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "Qwen3DSparkModel": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "Qwen3ForCausalLM": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "Qwen3MoeForCausalLM": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "Qwen3NextForCausalLM": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "Qwen3NextMTP": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "Qwen3OmniMoeForConditionalGeneration": {
+      "multimodal": true,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "Qwen3VLForConditionalGeneration": {
+      "multimodal": true,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "Qwen3VLMoeForConditionalGeneration": {
+      "multimodal": true,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "Qwen3VLNemotronEmbedModel": {
+      "multimodal": false,
+      "pooling": true,
+      "textGeneration": false
+    },
+    "Qwen3_5ForConditionalGeneration": {
+      "multimodal": true,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "Qwen3_5MTP": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "Qwen3_5MoeForConditionalGeneration": {
+      "multimodal": true,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "Qwen3_5MoeMTP": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "RForConditionalGeneration": {
+      "multimodal": true,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "RWForCausalLM": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "Rnj1ForCausalLM": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "RobertaForMaskedLM": {
+      "multimodal": false,
+      "pooling": true,
+      "textGeneration": false
+    },
+    "RobertaForSequenceClassification": {
+      "multimodal": false,
+      "pooling": true,
+      "textGeneration": false
+    },
+    "RobertaForTokenClassification": {
+      "multimodal": false,
+      "pooling": true,
+      "textGeneration": false
+    },
+    "RobertaModel": {
+      "multimodal": false,
+      "pooling": true,
+      "textGeneration": false
+    },
+    "SarvamMLAForCausalLM": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "SarvamMoEForCausalLM": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "SeedOssForCausalLM": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "SiglipModel": {
+      "multimodal": false,
+      "pooling": true,
+      "textGeneration": false
+    },
+    "SkyworkR1VChatModel": {
+      "multimodal": true,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "SmolLM3ForCausalLM": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "SmolVLMForConditionalGeneration": {
+      "multimodal": true,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "SolarForCausalLM": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "StableLMEpochForCausalLM": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "StableLmForCausalLM": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "Starcoder2ForCausalLM": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "Step1ForCausalLM": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "Step3TextForCausalLM": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "Step3VLForConditionalGeneration": {
+      "multimodal": true,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "Step3p5ForCausalLM": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "Step3p5MTP": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "Step3p7ForConditionalGeneration": {
+      "multimodal": true,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "StepVLForConditionalGeneration": {
+      "multimodal": true,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "TeleChat2ForCausalLM": {
+      "multimodal": false,
+      "pooling": true,
+      "textGeneration": true
+    },
+    "TeleChat3ForCausalLM": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "TeleFLMForCausalLM": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "Terratorch": {
+      "multimodal": false,
+      "pooling": true,
+      "textGeneration": false
+    },
+    "TransformersEmbeddingModel": {
+      "multimodal": false,
+      "pooling": true,
+      "textGeneration": false
+    },
+    "TransformersForCausalLM": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "TransformersForSequenceClassification": {
+      "multimodal": false,
+      "pooling": true,
+      "textGeneration": false
+    },
+    "TransformersMoEEmbeddingModel": {
+      "multimodal": false,
+      "pooling": true,
+      "textGeneration": false
+    },
+    "TransformersMoEForCausalLM": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "TransformersMoEForSequenceClassification": {
+      "multimodal": false,
+      "pooling": true,
+      "textGeneration": false
+    },
+    "TransformersMultiModalEmbeddingModel": {
+      "multimodal": false,
+      "pooling": true,
+      "textGeneration": false
+    },
+    "TransformersMultiModalForCausalLM": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "TransformersMultiModalForSequenceClassification": {
+      "multimodal": false,
+      "pooling": true,
+      "textGeneration": false
+    },
+    "TransformersMultiModalMoEForCausalLM": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "UltravoxModel": {
+      "multimodal": true,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "UnlimitedOCRForCausalLM": {
+      "multimodal": true,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "VoxtralForConditionalGeneration": {
+      "multimodal": true,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "VoxtralRealtimeGeneration": {
+      "multimodal": true,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "VoyageQwen3BidirectionalEmbedModel": {
+      "multimodal": false,
+      "pooling": true,
+      "textGeneration": false
+    },
+    "WhisperForConditionalGeneration": {
+      "multimodal": true,
+      "pooling": false,
+      "textGeneration": true
+    },
+    "XLMRobertaForSequenceClassification": {
+      "multimodal": false,
+      "pooling": true,
+      "textGeneration": false
+    },
+    "XLMRobertaForTokenClassification": {
+      "multimodal": false,
+      "pooling": true,
+      "textGeneration": false
+    },
+    "XLMRobertaModel": {
+      "multimodal": false,
+      "pooling": true,
+      "textGeneration": false
+    },
+    "Zamba2ForCausalLM": {
+      "multimodal": false,
+      "pooling": false,
+      "textGeneration": true
+    }
+  },
+  "generator": "registry-tables",
+  "image": "ghcr.io/llm-d/llm-d-cuda:v0.9.0",
+  "removed": {
+    "AquilaForCausalLM": "0.24.0",
+    "AquilaModel": "0.24.0",
+    "AyaVisionForConditionalGeneration": "0.24.0",
+    "BaiChuanForCausalLM": "0.23.0",
+    "BaichuanForCausalLM": "0.23.0",
+    "BambaForCausalLM": "0.23.0",
+    "DonutForConditionalGeneration": "0.10.2",
+    "Dots1ForCausalLM": "0.23.0",
+    "ErnieForSequenceClassification": "0.23.0",
+    "ErnieForTokenClassification": "0.23.0",
+    "ErnieModel": "0.23.0",
+    "FuyuForCausalLM": "0.25.0",
+    "Grok1ForCausalLM": "0.24.0",
+    "Grok1ModelForCausalLM": "0.24.0",
+    "InternLM2VEForCausalLM": "0.23.0",
+    "InternLMForCausalLM": "0.23.0",
+    "JAISLMHeadModel": "0.22.0",
+    "MantisForConditionalGeneration": "0.24.0",
+    "MiniMaxForCausalLM": "0.23.0",
+    "MiniMaxM1ForCausalLM": "0.23.0",
+    "MiniMaxText01ForCausalLM": "0.23.0",
+    "MiniMaxVL01ForConditionalGeneration": "0.23.0",
+    "MllamaForConditionalGeneration": "0.10.2",
+    "MotifForCausalLM": "0.10.2",
+    "MusicFlamingoForConditionalGeneration": "0.24.0",
+    "PersimmonForCausalLM": "0.25.0",
+    "Phi3SmallForCausalLM": "0.9.2",
+    "Phi4FlashForCausalLM": "0.10.2",
+    "Phi4MultimodalForCausalLM": "0.12.0",
+    "QWenLMHeadModel": "0.23.0",
+    "QwenVLForConditionalGeneration": "0.23.0",
+    "Tarsier2ForConditionalGeneration": "0.23.0",
+    "TarsierForConditionalGeneration": "0.24.0",
+    "TeleChatForCausalLM": "0.25.0",
+    "XverseForCausalLM": "0.23.0"
+  },
+  "vllmVersion": "0.26.0"
+}

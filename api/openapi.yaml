@@ -1,0 +1,1581 @@
+openapi: 3.1.0
+info:
+  title: Token Factory Control API
+  version: 1.6.0
+  description: Internal, single-cluster administrative API served alongside the UI. Access via Kubernetes port-forward
+    under RBAC. POST requests require application/json. Other responses include the shared error envelope.
+servers:
+- url: /api/v1
+security: []
+paths:
+  /recipes:
+    get:
+      operationId: listRecipes
+      summary: Read console settings
+      description: Return the model namespace and whether personal keys are enabled. Built-in deployment recipes are not offered.
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Recipes'
+        default: &id001
+          $ref: '#/components/responses/Error'
+  /catalog/{provider}/models:
+    get:
+      operationId: listCatalogModels
+      summary: Browse a public model directory
+      description: Results come from the selected provider in pages of up to 24 models. Reuse the next cursor with the same filters.
+      parameters:
+      - &catalogProvider
+        name: provider
+        in: path
+        required: true
+        schema:
+          type: string
+          enum: [hf, modelscope]
+      - name: q
+        in: query
+        schema:
+          type: string
+          maxLength: 240
+      - name: task
+        in: query
+        description: Provider task slug.
+        schema:
+          type: string
+      - name: sort
+        in: query
+        description: Uses provider ranking when omitted.
+        schema:
+          type: string
+          enum: [downloads, updated]
+      - name: cursor
+        in: query
+        schema:
+          type: string
+          maxLength: 2048
+      responses:
+        '200':
+          description: A page of models
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items]
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/CatalogModel'
+                  nextCursor:
+                    type: string
+        default: *id001
+  /catalog/{provider}/model:
+    get:
+      operationId: getCatalogModel
+      summary: Read public model metadata and the rendered model card
+      parameters:
+      - *catalogProvider
+      - name: repo
+        in: query
+        required: true
+        schema:
+          type: string
+          example: Qwen/Qwen2.5-0.5B-Instruct
+      responses:
+        '200':
+          description: Model details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CatalogDetail'
+        default: *id001
+  /namespaces/{ns}/models/preview:
+    post:
+      operationId: previewModel
+      summary: Preview Model
+      description: Resolve the vLLM runtime and check per-instance GPU capacity. With tensorParallel set, check only that TP. With tensorParallel omitted, try the planner's candidates in ascending order and select the first schedulable TP. Validate the selected configuration with Kubernetes dry-run. Scheduler results are advisory and never reserve GPUs.
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Preview'
+        '400': *id001
+        '409': *id001
+        '415': *id001
+        '422': *id001
+        '502': *id001
+        default: *id001
+      parameters:
+      - &id002
+        name: ns
+        in: path
+        required: true
+        schema:
+          type: string
+          enum:
+          - model-serving
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateModel'
+  /namespaces/{ns}/models:
+    get:
+      operationId: listModels
+      summary: List Models
+      description: List models in the allowed namespace, including read-only external deployments.
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ModelList'
+        default: *id001
+      parameters:
+      - *id002
+    post:
+      operationId: createModel
+      summary: Create Model
+      description: Submit a new model. A replay of the original normalized request can finish writing its EPP policy or Chat Completions backend.
+        Partial failure includes the model resource path and failed step.
+      responses:
+        '201':
+          description: Success
+          content: &id004
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Model'
+          headers: &id005
+            Location:
+              schema: &id003
+                type: string
+            ETag:
+              schema: *id003
+        '400': *id001
+        '409': *id001
+        '415': *id001
+        '422': *id001
+        '502': *id001
+        default: *id001
+        '200':
+          description: Original creation request replayed
+          content: *id004
+          headers: *id005
+      parameters:
+      - *id002
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateModel'
+  /namespaces/{ns}/models/{name}:
+    get:
+      operationId: getModel
+      summary: Get Model
+      description: Observe the current model, stable Gateway address and last end-to-end probe of this generation.
+        The address does not imply delivery. Append /v1 for the OpenAI SDK base URL.
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Model'
+          headers:
+            ETag:
+              schema: *id003
+        '404': *id001
+        default: *id001
+      parameters:
+      - *id002
+      - &id006
+        name: name
+        in: path
+        required: true
+        schema:
+          type: string
+          pattern: ^[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?$
+    delete:
+      operationId: deleteModel
+      summary: Delete Model
+      description: Request Kubernetes cascading deletion of a managed model.
+      responses:
+        '204':
+          description: Success
+        '404': *id001
+        '409': *id001
+        '412': *id001
+        '428': *id001
+        '502': *id001
+        default: *id001
+      parameters:
+      - *id002
+      - *id006
+      - &id007
+        name: If-Match
+        in: header
+        required: true
+        description: Send the exact ETag from the latest model GET. A stale ETag returns 412.
+        schema: *id003
+    put:
+      operationId: changeModel
+      summary: Save instance, TP, GPU or model revision changes
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Model'
+          headers:
+            ETag:
+              schema: &id010
+                type: string
+        default:
+          $ref: '#/components/responses/Error'
+      parameters:
+      - *id002
+      - *id006
+      - *id007
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ModelChange'
+      description: Requires stopped service and released resources for GPU, TP or revision changes. Preserves the
+        service address and served model alias.
+  /namespaces/{ns}/models/{name}/instances:
+    get:
+      operationId: listInstances
+      summary: List Instances
+      description: List owned inference Pods with scheduling diagnostics.
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InstanceList'
+        '404': *id001
+        default: *id001
+      parameters:
+      - *id002
+      - *id006
+  /gpus:
+    get:
+      operationId: listGpus
+      summary: List Gpus
+      description: DCGM physical devices are counted separately from HAMi logical capacity. Requested resources reflect
+        bound, non-terminal Pods.
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GPUList'
+        default: *id001
+  /namespaces/{ns}/models/{name}/benchmarks:
+    post:
+      operationId: createBenchmark
+      summary: Create Benchmark
+      description: Queue GuideLLM against the currently ready model on the internal Gateway. Requests use the stable
+        served model name. Synthetic prompts are tokenized from the recorded Hugging Face repository and revision;
+        a ModelScope source uses the same repository id on Hugging Face without that revision. Replay within the
+        namespace returns the original run. A reused key with different target name or parameters returns 409.
+      responses:
+        '202':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Benchmark'
+          headers:
+            Location:
+              schema: *id003
+        '400': *id001
+        '404': *id001
+        '409': *id001
+        '415': *id001
+        '422': *id001
+        '502': *id001
+        default: *id001
+      parameters:
+      - *id002
+      - *id006
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          pattern: ^[A-Za-z0-9._-]{1,128}$
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateBenchmark'
+  /namespaces/{ns}/benchmarks:
+    get:
+      operationId: listBenchmarks
+      summary: List Benchmarks
+      description: List retained runs for the namespace newest first.
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BenchmarkList'
+        default: *id001
+      parameters:
+      - *id002
+  /namespaces/{ns}/benchmarks/{id}:
+    get:
+      operationId: getBenchmark
+      summary: Get Benchmark
+      description: Read the Job state.
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Benchmark'
+        '404': *id001
+        default: *id001
+      parameters:
+      - *id002
+      - &id008
+        name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          pattern: ^bench-[a-f0-9]{32}$
+  /namespaces/{ns}/benchmarks/{id}/report:
+    get:
+      operationId: getReport
+      summary: Get Report
+      description: Read the completed report. 409 while incomplete or failed. Missing and malformed reports after
+        Job success return 502. Generation attribution compares the submission snapshot with the current object at
+        read time.
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Report'
+        '404': *id001
+        '409': *id001
+        '502': *id001
+        default: *id001
+      parameters:
+      - *id002
+      - *id008
+  /namespaces/{ns}/models/{name}/metrics:
+    get:
+      operationId: getModelMetrics
+      summary: Get Model Metrics
+      description: Query vLLM rates and p95 from owned Pods. Null means no observation.
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Metrics'
+        '400': *id001
+        '404': *id001
+        '502': *id001
+        default: *id001
+      parameters:
+      - *id002
+      - *id006
+      - &id009
+        name: window
+        in: query
+        schema: &id020
+          type: string
+          enum: &id016
+          - 15m
+          - 1h
+          - 6h
+          - 24h
+          default: 1h
+  /costs:
+    get:
+      operationId: getCosts
+      summary: Get Costs
+      description: Sum OpenCost cluster asset estimates for the requested window and report the current DCGM device
+        count separately. Null means no observation.
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Costs'
+        '400': *id001
+        '502': *id001
+        default: *id001
+      parameters:
+      - *id009
+  /namespaces/{ns}/models/{name}/power:
+    post:
+      operationId: powerModel
+      summary: Stop or start the managed service
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Model'
+          headers:
+            ETag:
+              schema: *id010
+        default:
+          $ref: '#/components/responses/Error'
+      parameters:
+      - *id002
+      - *id006
+      - *id007
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ModelPower'
+  /namespaces/{ns}/models/{name}/verify:
+    post:
+      operationId: verifyModel
+      summary: Check the real inference Gateway endpoint
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Probe'
+        default:
+          $ref: '#/components/responses/Error'
+      parameters:
+      - *id002
+      - *id006
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+  /namespaces/{ns}/models/{name}/playground:
+    post:
+      operationId: playground
+      summary: Run a text completion through the Gateway
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PlaygroundResponse'
+            text/event-stream:
+              schema: *id010
+          headers:
+            X-Request-ID:
+              schema: *id010
+        default:
+          $ref: '#/components/responses/Error'
+      parameters:
+      - *id002
+      - *id006
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PlaygroundInput'
+  /namespaces/{ns}/models/{name}/diagnostics:
+    get:
+      operationId: getDiagnostics
+      summary: List recent console request observations
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Diagnostics'
+        default:
+          $ref: '#/components/responses/Error'
+      parameters:
+      - *id002
+      - *id006
+      - *id009
+      - in: query
+        name: requestId
+        schema: *id010
+      - in: query
+        name: source
+        schema:
+          type: string
+          enum:
+          - probe
+          - playground
+      description: In-process buffer of up to 512 playground and probe observations. Business Gateway requests are
+        outside this source.
+  /keys:
+    get:
+      operationId: listKeys
+      summary: List personally owned model access keys
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Keys'
+        default:
+          $ref: '#/components/responses/Error'
+      security:
+      - PersonalKubernetesToken: []
+    post:
+      operationId: createKey
+      summary: Issue a model access key under the authenticated identity
+      responses:
+        '201':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/IssuedKey'
+        default:
+          $ref: '#/components/responses/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateKey'
+      security:
+      - PersonalKubernetesToken: []
+  /keys/{id}:
+    delete:
+      operationId: revokeKey
+      summary: Submit a personal key revocation
+      responses:
+        '204':
+          description: Success
+        default:
+          $ref: '#/components/responses/Error'
+      parameters:
+      - in: path
+        name: id
+        required: true
+        schema: *id010
+      security:
+      - PersonalKubernetesToken: []
+  /namespaces/{ns}/models/{name}/instances/{pod}/logs:
+    get:
+      operationId: getInstanceLog
+      summary: Read bounded logs from an owned instance container
+      parameters:
+      - *id002
+      - *id006
+      - in: path
+        name: pod
+        required: true
+        schema: &id019
+          type: string
+      - *id009
+      - in: query
+        name: container
+        schema:
+          type: string
+          enum:
+          - main
+          - storage-initializer
+          - token-factory-download
+          default: main
+      responses:
+        '200':
+          description: Recent log lines
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InstanceLog'
+        default:
+          $ref: '#/components/responses/Error'
+  /namespaces/{ns}/models/{name}/usage:
+    get:
+      operationId: getGatewayUsage
+      summary: Query gateway usage by service, time, traffic source and optional Key
+      description: Values are the difference between the newest counter sample in the window and the newest sample
+        one window earlier. A series that starts during the window is measured from zero. Null means the selected
+        series was not observed. Counters require the Gateway Key policy and Prometheus scraping.
+      parameters:
+      - *id002
+      - *id006
+      - *id009
+      - in: query
+        name: source
+        schema:
+          type: string
+          enum:
+          - business
+          - probe
+          - playground
+          - benchmark
+          default: business
+      - in: query
+        name: keyId
+        schema:
+          type: string
+          pattern: ^tf-[a-f0-9]{32}$
+      responses:
+        '200':
+          description: Gateway use estimates
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GatewayUsage'
+        default:
+          $ref: '#/components/responses/Error'
+components:
+  schemas:
+    CatalogModel:
+      type: object
+      required: [id, gated]
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        description:
+          type: string
+        tasks:
+          type: array
+          items:
+            type: string
+        license:
+          type: string
+        updatedAt:
+          type: string
+          format: date-time
+        downloads:
+          type: integer
+          format: int64
+        likes:
+          type: integer
+          format: int64
+        gated:
+          type: boolean
+    CatalogDetail:
+      allOf:
+      - $ref: '#/components/schemas/CatalogModel'
+      - type: object
+        required: [sourceUrl, deployable, cardStatus]
+        properties:
+          sourceUrl:
+            type: string
+            format: uri
+          revision:
+            type: string
+            description: Hugging Face commit or ModelScope default branch.
+          deployable:
+            type: boolean
+            description: Indicates whether the public repository and revision can prefill the deploy form. Runtime compatibility is checked separately.
+          cardStatus:
+            type: string
+            enum: [available, missing, restricted]
+          cardHtml:
+            type: string
+            description: HTML rendered from Markdown with embedded HTML omitted.
+    Error:
+      type: object
+      required:
+      - error
+      properties:
+        error:
+          type: object
+          required:
+          - code
+          - message
+          properties:
+            code: *id003
+            message: *id003
+            resource: *id003
+            step: *id003
+    RecipeRef:
+      type: object
+      required:
+      - name
+      - version
+      properties:
+        name: *id003
+        version: *id003
+      additionalProperties: false
+    GPU:
+      oneOf:
+      - type: object
+        required:
+        - mode
+        properties:
+          mode:
+            type: string
+            enum:
+            - full
+        additionalProperties: false
+      - type: object
+        required:
+        - mode
+        - memoryMiB
+        - coresPercent
+        properties:
+          mode:
+            type: string
+            enum:
+            - shared
+          memoryMiB:
+            type: integer
+            minimum: 1024
+            maximum: 23040
+          coresPercent:
+            type: integer
+            minimum: 1
+            maximum: 100
+        additionalProperties: false
+    Recipe:
+      type: object
+      required:
+      - recipe
+      - model
+      - defaults
+      - source
+      - artifact
+      properties:
+        recipe:
+          $ref: '#/components/schemas/RecipeRef'
+        model: *id003
+        defaults:
+          type: object
+          required:
+          - replicas
+          - gpu
+          properties:
+            replicas:
+              type: integer
+              minimum: 1
+              maximum: 10
+            gpu:
+              $ref: '#/components/schemas/GPU'
+        source:
+          type: string
+          enum:
+          - hf
+          - modelscope
+        artifact:
+          $ref: '#/components/schemas/ModelSource'
+    Recipes:
+      type: object
+      required:
+      - namespace
+      - items
+      - keysEnabled
+      properties:
+        namespace: *id003
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/Recipe'
+        keysEnabled: &id012
+          type: boolean
+    CreateModel:
+      type: object
+      required:
+      - name
+      - replicas
+      - gpu
+      - source
+      properties:
+        name:
+          type: string
+          pattern: ^[a-z0-9]([a-z0-9-]{0,38}[a-z0-9])?$
+        replicas:
+          type: integer
+          minimum: 1
+          maximum: 10
+        gpu:
+          $ref: '#/components/schemas/GPU'
+        source:
+          $ref: '#/components/schemas/ModelSource'
+        tensorParallel: &id011
+          type: integer
+          minimum: 1
+          maximum: 16
+      additionalProperties: false
+    PreflightFinding:
+      type: object
+      required: [code, message]
+      properties:
+        code:
+          type: string
+        message:
+          type: string
+    PreflightRuntime:
+      type: object
+      required: [args]
+      properties:
+        image:
+          type: string
+        vllmVersion:
+          type: string
+        args:
+          type: array
+          items:
+            type: string
+        env:
+          type: object
+          additionalProperties:
+            type: string
+        architecture:
+          type: string
+        capabilities:
+          type: object
+          properties:
+            textGeneration:
+              type: boolean
+            pooling:
+              type: boolean
+            multimodal:
+              type: boolean
+    PreflightMemory:
+      type: object
+      required: [status]
+      properties:
+        status:
+          type: string
+          enum: [estimated, not_configured, unavailable]
+        source:
+          type: string
+        modelMemoryGiB:
+          type: number
+        activationMemoryGiB:
+          type: number
+        perTokenKVBytes:
+          type: integer
+        message:
+          type: string
+    SchedulingPreflight:
+      type: object
+      required: [status, attempts]
+      properties:
+        status:
+          type: string
+          enum: [schedulable, unschedulable, unavailable, not_configured]
+        attempts:
+          type: array
+          items:
+            type: object
+            required: [tensorParallel]
+            properties:
+              tensorParallel:
+                type: integer
+                description: GPU count for a single model instance.
+              estimatedMiB:
+                type: integer
+                description: Estimated minimum capacity per GPU, including the planned KV cache and runtime overhead.
+              memoryPerGPUMiB:
+                type: integer
+                description: Capacity per GPU sent to the scheduler. Shared mode also accounts for the configured per-GPU reservation.
+              schedulable:
+                type: boolean
+                description: Result of the scheduler query. Omitted when that TP was not checked successfully.
+              message:
+                type: string
+        recommendedTP:
+          type: integer
+          description: First successful TP, in priority order. The submitted draft is unchanged.
+        contextTokens:
+          type: integer
+          description: Context length used for a single request in the planner.
+        message:
+          type: string
+    Preflight:
+      type: object
+      required: [status, parameterSource, runtime]
+      properties:
+        status:
+          type: string
+          enum: [ready]
+        parameterSource:
+          type: string
+          enum: [vllm-recipe, vllm-defaults]
+        runtime:
+          $ref: '#/components/schemas/PreflightRuntime'
+        findings:
+          type: array
+          items:
+            $ref: '#/components/schemas/PreflightFinding'
+        memory:
+          $ref: '#/components/schemas/PreflightMemory'
+        scheduling:
+          $ref: '#/components/schemas/SchedulingPreflight'
+    Preview:
+      type: object
+      required:
+      - resources
+      - replicas
+      - gpu
+      - preflight
+      properties:
+        preflight:
+          $ref: '#/components/schemas/Preflight'
+        resources:
+          type: array
+          description: Kubernetes resources validated by dry-run. Empty when automatic selection found no schedulable TP.
+          items:
+            type: object
+            required:
+            - apiVersion
+            - kind
+            - namespace
+            - name
+            properties:
+              apiVersion: *id003
+              kind: *id003
+              namespace: *id003
+              name: *id003
+        replicas:
+          type: integer
+          minimum: 0
+        gpu:
+          $ref: '#/components/schemas/GPU'
+        tensorParallel:
+          allOf:
+          - *id011
+          description: TP validated by Kubernetes. Omitted when automatic selection found no schedulable TP.
+    Condition:
+      type: object
+      required:
+      - type
+      - status
+      properties:
+        type: *id003
+        status: *id003
+        reason: *id003
+        message: *id003
+    Model:
+      type: object
+      required:
+      - namespace
+      - name
+      - uid
+      - generation
+      - managed
+      - desiredReplicas
+      - readyReplicas
+      - phase
+      - conditions
+      - servedModel
+      - configuredReplicas
+      - tensorParallel
+      - delivered
+      - resourcesReleased
+      properties:
+        namespace: *id003
+        name: *id003
+        uid: *id003
+        generation:
+          type: integer
+          minimum: 1
+        managed: &id013
+          type: boolean
+        desiredReplicas:
+          type: integer
+          minimum: 0
+        readyReplicas:
+          type: integer
+          minimum: 0
+        phase:
+          type: string
+          enum:
+          - Pending
+          - Ready
+          - Inactive
+          - Deleting
+          - Stopping
+        conditions:
+          type: array
+          items:
+            $ref: '#/components/schemas/Condition'
+        servedModel: *id003
+        observedGeneration:
+          type: integer
+          minimum: 1
+        recipe:
+          $ref: '#/components/schemas/RecipeRef'
+        gpu:
+          $ref: '#/components/schemas/GPU'
+        baseURL: *id003
+        source:
+          $ref: '#/components/schemas/ModelSource'
+        tensorParallel: *id011
+        configuredReplicas:
+          type: integer
+          minimum: 0
+        delivered: *id012
+        verification:
+          $ref: '#/components/schemas/Probe'
+        resourcesReleased: *id012
+    ModelList:
+      type: object
+      required:
+      - items
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/Model'
+    InstanceList:
+      type: object
+      required:
+      - items
+      properties:
+        items:
+          type: array
+          items:
+            type: object
+            required:
+            - name
+            - node
+            - phase
+            - ready
+            - reason
+            - message
+            properties:
+              name: *id003
+              node: *id003
+              phase: *id003
+              ready: *id013
+              reason: *id003
+              message: *id003
+    GPUList:
+      type: object
+      required:
+      - physicalCount
+      - physicalSource
+      - items
+      properties:
+        physicalCount:
+          type:
+          - integer
+          - 'null'
+          minimum: 0
+        physicalSource:
+          type: string
+          enum:
+          - dcgm
+        items:
+          type: array
+          items:
+            type: object
+            required:
+            - name
+            - logicalSlots
+            - requestedFull
+            - requestedMemoryMiB
+            - requestedCoresPercent
+            properties:
+              name: *id003
+              logicalSlots:
+                type: integer
+                minimum: 0
+              requestedFull:
+                type: integer
+                minimum: 0
+              requestedMemoryMiB:
+                type: integer
+                minimum: 0
+              requestedCoresPercent:
+                type: integer
+                minimum: 0
+    CreateBenchmark:
+      type: object
+      required:
+      - concurrency
+      - durationSeconds
+      - promptTokens
+      - outputTokens
+      properties:
+        concurrency:
+          type: integer
+          minimum: 1
+          maximum: 32
+        durationSeconds:
+          type: integer
+          minimum: 5
+          maximum: 300
+        promptTokens:
+          type: integer
+          minimum: 1
+          maximum: 1024
+        outputTokens:
+          type: integer
+          minimum: 1
+          maximum: 512
+      additionalProperties: false
+    Benchmark:
+      type: object
+      required:
+      - id
+      - namespace
+      - modelName
+      - modelUID
+      - modelGeneration
+      - parameters
+      - phase
+      - createdAt
+      properties:
+        id: *id003
+        namespace: *id003
+        modelName: *id003
+        modelUID: *id003
+        modelGeneration:
+          type: integer
+          minimum: 1
+        parameters:
+          $ref: '#/components/schemas/CreateBenchmark'
+        phase:
+          type: string
+          enum:
+          - Queued
+          - Running
+          - Succeeded
+          - Failed
+        createdAt:
+          type: string
+          format: date-time
+        recipe:
+          $ref: '#/components/schemas/RecipeRef'
+        reason: *id003
+        message: *id003
+        configuration:
+          $ref: '#/components/schemas/BenchmarkConfiguration'
+    BenchmarkList:
+      type: object
+      required:
+      - items
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/Benchmark'
+    Report:
+      type: object
+      required:
+      - target
+      - attribution
+      - summary
+      - cost
+      - raw
+      properties:
+        target:
+          $ref: '#/components/schemas/Benchmark'
+        attribution:
+          type: string
+          enum:
+          - generationUnchangedAtRead
+          - unverified
+        summary:
+          type: object
+          required:
+          - seconds
+          - successfulRequests
+          - erroredRequests
+          - incompleteRequests
+          - outputTokens
+          - outputTokensPerSecond
+          - ttftP95Ms
+          - tpotP95Ms
+          properties:
+            seconds: &id014
+              type: number
+            successfulRequests:
+              type: integer
+              minimum: 0
+            erroredRequests:
+              type: integer
+              minimum: 0
+            incompleteRequests:
+              type: integer
+              minimum: 0
+            outputTokens:
+              type: integer
+              minimum: 0
+            outputTokensPerSecond: *id014
+            ttftP95Ms: &id015
+              type:
+              - number
+              - 'null'
+            tpotP95Ms: *id015
+        cost:
+          type:
+          - object
+          - 'null'
+          required:
+          - source
+          - currency
+          - nodeHourlyPrice
+          - estimatedNodeCost
+          - usdPerMillionOutputTokens
+          properties:
+            source:
+              type: string
+              enum:
+              - configuredSingleNodePrice
+            currency:
+              type: string
+              enum:
+              - USD
+            nodeHourlyPrice: *id014
+            estimatedNodeCost: *id014
+            usdPerMillionOutputTokens: *id014
+        raw:
+          type: object
+    Metrics:
+      type: object
+      required:
+      - window
+      - source
+      - outputTokensPerSecond
+      - ttftP95Ms
+      properties:
+        window: &id017
+          type: string
+          enum: *id016
+        source:
+          type: string
+          enum:
+          - prometheus
+        outputTokensPerSecond: *id015
+        ttftP95Ms: *id015
+    Costs:
+      type: object
+      required:
+      - window
+      - currency
+      - source
+      - clusterAssetCostUSD
+      - physicalGpuCount
+      properties:
+        window: *id017
+        currency:
+          type: string
+          enum:
+          - USD
+        source:
+          type: string
+          enum:
+          - opencost
+        clusterAssetCostUSD: *id015
+        physicalGpuCount: *id015
+    ModelSource:
+      type: object
+      properties:
+        provider:
+          type: string
+          enum:
+          - hf
+          - modelscope
+        model: *id010
+        revision: *id010
+      required:
+      - provider
+      - model
+      - revision
+      additionalProperties: false
+    ModelChange:
+      type: object
+      properties:
+        replicas:
+          type: integer
+          minimum: 1
+          maximum: 10
+        tensorParallel: *id011
+        gpu:
+          $ref: '#/components/schemas/GPU'
+        source:
+          $ref: '#/components/schemas/ModelSource'
+      required:
+      - replicas
+      - tensorParallel
+      - gpu
+      additionalProperties: false
+    ModelPower:
+      type: object
+      properties:
+        action:
+          type: string
+          enum:
+          - start
+          - stop
+      required:
+      - action
+      additionalProperties: false
+    Probe:
+      type: object
+      properties:
+        requestId: *id010
+        source:
+          type: string
+          enum:
+          - probe
+          - playground
+        model: *id010
+        generation:
+          type: integer
+          minimum: 1
+        time: &id018
+          type: string
+          format: date-time
+        success: *id012
+        durationMs:
+          type: integer
+          minimum: 0
+        httpStatus:
+          type: integer
+          minimum: 100
+          maximum: 599
+        firstTokenMs:
+          type: integer
+          minimum: 0
+        error: *id010
+        inputTokens:
+          type: integer
+          minimum: 0
+        outputTokens:
+          type: integer
+          minimum: 0
+      required:
+      - requestId
+      - source
+      - model
+      - generation
+      - time
+      - success
+      - durationMs
+    Diagnostics:
+      type: object
+      properties:
+        scope:
+          type: string
+          enum:
+          - console
+        window:
+          type: string
+          enum:
+          - 15m
+          - 1h
+          - 6h
+          - 24h
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/Probe'
+        events:
+          type: array
+          items:
+            $ref: '#/components/schemas/ServiceEvent'
+      required:
+      - scope
+      - window
+      - items
+      - events
+    PlaygroundInput:
+      type: object
+      properties:
+        text:
+          type: string
+          minLength: 1
+          maxLength: 12000
+        stream: *id012
+      required:
+      - text
+      additionalProperties: false
+    PlaygroundResponse:
+      type: object
+      required:
+      - choices
+      properties:
+        choices:
+          type: array
+          items:
+            type: object
+            properties:
+              message:
+                type: object
+                properties:
+                  content: *id010
+                required:
+                - content
+            required:
+            - message
+    Key:
+      type: object
+      properties:
+        id: *id010
+        name: *id010
+        owner: *id010
+        services:
+          type: array
+          items: *id010
+        createdAt: *id018
+      required:
+      - id
+      - name
+      - owner
+      - services
+      - createdAt
+    Keys:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/Key'
+      required:
+      - items
+    CreateKey:
+      type: object
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 80
+        services:
+          type: array
+          items: *id010
+          minItems: 1
+          maxItems: 25
+          uniqueItems: true
+      required:
+      - name
+      - services
+      additionalProperties: false
+    IssuedKey:
+      type: object
+      properties:
+        key: *id010
+        record:
+          $ref: '#/components/schemas/Key'
+        state:
+          type: string
+          enum:
+          - propagating
+      required:
+      - key
+      - record
+      - state
+    ServiceEvent:
+      type: object
+      required:
+      - time
+      - object
+      - type
+      - reason
+      - message
+      properties:
+        time:
+          type: string
+          format: date-time
+        object: *id019
+        type: *id019
+        reason: *id019
+        message: *id019
+    InstanceLog:
+      type: object
+      required:
+      - pod
+      - container
+      - text
+      properties:
+        pod: *id019
+        container: *id019
+        text: *id019
+    BenchmarkConfiguration:
+      type: object
+      required:
+      - tensorParallel
+      - replicas
+      properties:
+        tensorParallel:
+          type: integer
+          minimum: 1
+        replicas:
+          type: integer
+          minimum: 1
+        source:
+          $ref: '#/components/schemas/ModelSource'
+        gpu:
+          $ref: '#/components/schemas/GPU'
+    GatewayUsage:
+      type: object
+      required:
+      - window
+      - source
+      - requests
+      - errors
+      - inputTokens
+      - outputTokens
+      properties:
+        window: *id020
+        source:
+          type: string
+          enum:
+          - business
+          - probe
+          - playground
+          - benchmark
+        requests:
+          type:
+          - number
+          - 'null'
+        errors:
+          type:
+          - number
+          - 'null'
+        inputTokens:
+          type:
+          - number
+          - 'null'
+        outputTokens:
+          type:
+          - number
+          - 'null'
+  responses:
+    Error:
+      description: Request failed
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+  securitySchemes:
+    PersonalKubernetesToken:
+      type: http
+      scheme: bearer
+      description: Signed-in user token. The console currently sends the fixed session token token-factory-session,
+        which identifies token-factory-user. A Kubernetes user token is still accepted when personal key management
+        is configured. Required for Key management only.

@@ -1,0 +1,7 @@
+[
+  {"op":"replace","path":"/spec/replicas","value":2},
+  {"op":"add","path":"/spec/template/containers/0/resources/limits/nvidia.com~1gpumem","value":"8192"},
+  {"op":"add","path":"/spec/template/containers/0/resources/requests/nvidia.com~1gpumem","value":"8192"},
+  {"op":"add","path":"/spec/template/containers/0/resources/limits/nvidia.com~1gpucores","value":"50"},
+  {"op":"add","path":"/spec/template/containers/0/resources/requests/nvidia.com~1gpucores","value":"50"}
+]

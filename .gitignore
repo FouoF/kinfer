@@ -1,0 +1,9 @@
+/evidence/
+/HANDOFF.md
+/README.internal.md
+/.env
+/.env.*
+/.kubeconfig
+/*.tar
+/*.tar.gz
+/.DS_Store

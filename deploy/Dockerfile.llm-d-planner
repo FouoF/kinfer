@@ -1,0 +1,8 @@
+FROM quay.io/llm-d-planner/llm-d-planner-backend@sha256:3fc9c1c1263685e8b87abaacbd25ef300557f4e66ac570bbe3e0506f260418a9
+
+USER root
+RUN uv pip install --python /app/.venv/bin/python --no-cache \
+        'transformers==5.27.0' 'huggingface-hub==2.6.0' 'datasets==5.2.0' \
+    && uv pip check --python /app/.venv/bin/python \
+    && python -c 'from transformers.models.auto.configuration_auto import CONFIG_MAPPING; assert "qwen4_moe" in CONFIG_MAPPING'
+USER 1001

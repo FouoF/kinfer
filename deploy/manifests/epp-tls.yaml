@@ -1,0 +1,16 @@
+apiVersion: agentgateway.dev/v1alpha1
+kind: AgentgatewayPolicy
+metadata:
+  name: qwen25-05b-epp-tls
+  namespace: model-serving
+spec:
+  targetRefs:
+    - group: ""
+      kind: Service
+      name: qwen25-05b-epp-service
+      sectionName: "9002"
+  backend:
+    tls:
+      # The KServe-managed EPP generates a self-signed certificate in this PoC.
+      insecureSkipVerify: All
+      alpnProtocols: [h2]

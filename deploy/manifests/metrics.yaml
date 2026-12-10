@@ -1,0 +1,46 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PodMonitor
+metadata:
+  name: factory-vllm
+  namespace: monitoring
+spec:
+  namespaceSelector:
+    matchNames: [model-serving]
+  selector:
+    matchLabels:
+      app.kubernetes.io/part-of: llminferenceservice
+      kserve.io/component: workload
+  podMetricsEndpoints:
+    - portNumber: 8000
+      path: /metrics
+      interval: 15s
+---
+apiVersion: monitoring.coreos.com/v1
+kind: PodMonitor
+metadata:
+  name: factory-agentgateway
+  namespace: monitoring
+spec:
+  namespaceSelector:
+    matchNames: [agentgateway-system]
+  selector:
+    matchLabels:
+      gateway.networking.k8s.io/gateway-name: token-factory
+  podMetricsEndpoints:
+    - portNumber: 15020
+      path: /metrics
+      interval: 15s
+---
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: factory-physical-gpu
+  namespace: monitoring
+  labels:
+    release: monitoring
+spec:
+  groups:
+    - name: factory-physical-gpu
+      rules:
+        - record: factory:physical_gpu_count
+          expr: count(count by (UUID) (DCGM_FI_DEV_GPU_UTIL_RATIO{UUID!=""}))

@@ -1,0 +1,12 @@
+opencost:
+  prometheus:
+    internal:
+      namespaceName: monitoring
+      serviceName: factory-monitor-prometheus
+      port: 9090
+  metrics:
+    serviceMonitor:
+      enabled: true
+    kubeStateMetrics:
+      emitKsmV1Metrics: false
+      emitKsmV1MetricsOnly: false

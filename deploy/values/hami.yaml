@@ -1,0 +1,6 @@
+devicePlugin:
+  pluginPath: /var/lib/kubelet/device-plugins
+devices:
+  nvidia:
+    runtimeClassName: nvidia
+    gpuCorePolicy: force

@@ -1,0 +1,68 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: benchmark
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: guidellm-reports
+  namespace: benchmark
+spec:
+  storageClassName: local-path
+  accessModes: [ReadWriteOnce]
+  resources:
+    requests:
+      storage: 1Gi
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: qwen25-05b-agentgateway
+  namespace: benchmark
+spec:
+  backoffLimit: 0
+  activeDeadlineSeconds: 600
+  template:
+    spec:
+      automountServiceAccountToken: false
+      restartPolicy: Never
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1001
+        fsGroup: 1001
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: guidellm
+          image: ghcr.io/vllm-project/guidellm:v0.8.1
+          args:
+            - run
+            - --backend
+            - kind=openai_http,target=http://token-factory.agentgateway-system.svc.cluster.local/model-serving/qwen25-05b,model=Qwen/Qwen2.5-0.5B-Instruct
+            - --profile
+            - kind=concurrent,streams=2
+            - --constraint
+            - kind=max_duration,seconds=30
+            - --data
+            - kind=synthetic_text,prompt_tokens=64,output_tokens=32
+            - --output
+            - kind=json,path=/results/qwen25-05b-agentgateway.json
+          resources:
+            requests:
+              cpu: 150m
+              memory: 512Mi
+            limits:
+              cpu: "1"
+              memory: 2Gi
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: [ALL]
+          volumeMounts:
+            - name: reports
+              mountPath: /results
+      volumes:
+        - name: reports
+          persistentVolumeClaim:
+            claimName: guidellm-reports

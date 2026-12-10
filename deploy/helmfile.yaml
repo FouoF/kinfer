@@ -1,0 +1,92 @@
+helmDefaults:
+  wait: true
+  timeout: 480
+
+repositories:
+  - name: hami
+    url: https://project-hami.github.io/HAMi
+  - name: jetstack
+    url: https://charts.jetstack.io
+  - name: prometheus-community
+    url: https://prometheus-community.github.io/helm-charts
+  - name: dcgm
+    url: https://nvidia.github.io/dcgm-exporter/helm-charts
+  - name: opencost
+    url: https://opencost.github.io/opencost-helm-chart
+  - name: kedacore
+    url: https://kedacore.github.io/charts
+
+releases:
+  - name: hami
+    namespace: hami-system
+    chart: hami/hami
+    version: 2.11.1
+    labels: {stage: gpu}
+    values: [values/hami.yaml]
+  - name: cert-manager
+    namespace: cert-manager
+    chart: jetstack/cert-manager
+    version: v1.17.0
+    labels: {stage: core}
+    values:
+      - crds: {enabled: true}
+  - name: kserve-llmisvc-crd
+    namespace: kserve
+    chart: oci://ghcr.io/kserve/charts/kserve-llmisvc-crd
+    version: v0.21.0
+    labels: {stage: core}
+  - name: kserve-llmisvc-resources
+    namespace: kserve
+    chart: oci://ghcr.io/kserve/charts/kserve-llmisvc-resources
+    version: v0.21.0
+    labels: {stage: core}
+    needs: [cert-manager/cert-manager, kserve/kserve-llmisvc-crd]
+    values: [values/kserve.yaml]
+  - name: kserve-runtime-configs
+    namespace: kserve
+    chart: oci://ghcr.io/kserve/charts/kserve-runtime-configs
+    version: v0.21.0
+    labels: {stage: core}
+    needs: [kserve/kserve-llmisvc-resources]
+    values:
+      - kserve:
+          llmisvcConfigs: {enabled: true}
+  - name: agentgateway-crds
+    namespace: agentgateway-system
+    chart: oci://cr.agentgateway.dev/charts/agentgateway-crds
+    version: v1.8.1
+    labels: {stage: gateway}
+  - name: agentgateway
+    namespace: agentgateway-system
+    chart: oci://cr.agentgateway.dev/charts/agentgateway
+    version: v1.8.1
+    labels: {stage: gateway}
+    needs: [agentgateway-system/agentgateway-crds]
+    values: [values/agentgateway.yaml]
+  - name: monitoring
+    namespace: monitoring
+    chart: prometheus-community/kube-prometheus-stack
+    version: 83.4.0
+    labels: {stage: observability}
+    values: [values/monitoring.yaml]
+  - name: dcgm-exporter
+    namespace: monitoring
+    chart: dcgm/dcgm-exporter
+    version: 4.10.0
+    labels: {stage: observability}
+    needs: [monitoring/monitoring]
+    values:
+      - runtimeClassName: nvidia
+        serviceMonitor: {enabled: true}
+  - name: opencost
+    namespace: opencost
+    chart: opencost/opencost
+    version: 2.5.35
+    labels: {stage: observability}
+    needs: [monitoring/monitoring]
+    values: [values/opencost.yaml]
+  - name: keda
+    namespace: keda
+    chart: kedacore/keda
+    version: 2.20.2
+    labels: {stage: autoscaling}
